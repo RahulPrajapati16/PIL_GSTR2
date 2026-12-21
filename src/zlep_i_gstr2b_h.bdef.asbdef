@@ -1,0 +1,65 @@
+managed implementation in class zbp_lep_i_gstr2b_h unique;
+strict ( 2 );
+
+define behavior for zlep_i_gstr2b_h //alias <alias_name>
+persistent table zlep_gstr2b_h
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  //  field ( readonly ) Inum;
+  mapping for zlep_gstr2b_h
+    {
+      Invoice_No         = inum;
+      PlantGstin         = gstin;
+      SuppGstin          = ctin;
+      Itcavl             = itcavl;
+      cancel_date        = dtcancel;
+      NtNum              = nt_num;
+      Fp                 = fp;
+      reason             = rsn;
+      Source             = source;
+      Srctyp             = srctyp;
+      Pos                = pos;
+      Inv_Val            = val;
+      Irn                = irn;
+      ReconBucket        = recon_bucket;
+      Itc_Claimed        = itc_claimed;
+      Probable_Match     = probable_match;
+      Mismatch_Parameter = mismatch_parameter;
+      Extra_Inf1         = extra_inf1;
+      Extra_Inf          = extra_inf;
+      Extra_Inf3         = extra_inf3;
+      Tax_Mismatch       = tax_mismatch;
+      Extra_Inf2         = extra_inf2;
+      Itc_Month_3b       = itc_month_3b;
+      Remarks            = remarks;
+      Actions            = actions;
+      Recon_Date         = recon_date;
+      Recon_Range        = recon_range;
+      Atyp               = atyp;
+      Irn_gen_date       = irngendate;
+      Gstr2a_Fetch_Date  = gstr2a_fetch_date;
+      Cfs                = cfs;
+      Alternate_Fp       = alternate_fp;
+      Inv_Typ            = inv_typ;
+      Document_TotalVal  = document_total_val;
+      Samt               = document_total_samt;
+      Csamt              = document_total_csamt;
+      Taxable_val        = document_total_txval;
+      Camt               = document_total_camt;
+      Iamt               = document_total_iamt;
+      Inv_dt             = idt;
+      Reverse_chrg       = rchrg;
+      Fldtr1             = fldtr1;
+      Is_3bcreated       = is_3bcreated;
+      Flprdr1            = flprdr1;
+      Supplier_Name      = ctin_name;
+      Sections           = sections;
+      ErrorDetails       = error_details;
+      InfoDtls           = info_dtls;
+    }
+}

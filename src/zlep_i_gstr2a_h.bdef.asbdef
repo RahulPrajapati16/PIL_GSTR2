@@ -1,0 +1,50 @@
+managed implementation in class zbp_lep_i_gstr2a_h unique;
+strict ( 2 );
+
+define behavior for zlep_i_gstr2a_h //alias <alias_name>
+persistent table zlep_gstr2a_h
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  //  field ( readonly ) InvNo;
+  mapping for zlep_gstr2a_h
+    {
+      InvNo           = inv_no;
+      InvCatagory     = inv_catagory;
+      PlantGstin      = plant_gstin;
+      SuppGstin       = supp_gstin;
+      SuppName        = supp_name;
+      FilingPeriod    = filing_period;
+      Cfs3b           = cfs3b;
+      FilingDate      = filing_date;
+      ReverseChrg     = reverse_chrg;
+      InvData         = inv_data;
+      PlantRegion     = plant_region;
+      SourceType      = source_type;
+      IgstAmt         = igst_amt;
+      CgstAmt         = cgst_amt;
+      SgstAmt         = sgst_amt;
+      CessAmt         = cess_amt;
+      TaxableAmt      = taxable_amt;
+      InvAmt          = inv_amt;
+      InvTyp          = inv_typ;
+      Cfs             = cfs;
+      Gstr2aFetchDate = gstr2a_fetch_date;
+      Source          = source;
+      Inum            = inum;
+      Reason          = reason;
+      Irngendate      = irngendate;
+      FiliingPrd      = filiing_prd;
+      Sections        = sections;
+      CancelDate      = cancel_date;
+      Atyp            = atyp;
+      Irn             = irn;
+      Itcavl          = itcavl;
+      InvVal          = inv_val;
+      Status          = status;
+    }
+}

@@ -1,0 +1,33 @@
+managed implementation in class zbp_lep_i_ims2 unique;
+strict ( 2 );
+
+define behavior for zlep_i_ims2 //alias <alias_name>
+persistent table zlep_tbl_ims2
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+//  field ( readonly ) Inum, Gstin, Stin;
+
+  mapping for zlep_tbl_ims2
+    {
+      inum          = Inum;
+      gstin         = Gstin;
+      stin          = Stin;
+      val           = Val;
+      samt          = Samt;
+      txval         = Txval;
+      isection      = Isection;
+      camt          = Camt;
+      iamt          = Iamt;
+      invtyp        = Inv_Typ;
+      supfilingdt   = Supfilingdt;
+      pos           = Pos;
+      idt           = Idt;
+      action        = Action;
+      supfilingpref = Supfilingpref;
+    }
+}

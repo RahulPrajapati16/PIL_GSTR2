@@ -1,0 +1,23 @@
+projection;
+strict ( 2 );
+
+define behavior for zlep_c_gstr2_h //alias <alias_name>
+{
+  //  use create;
+  //  use update;
+  //  use delete;
+
+  //  use association _child { create; }
+
+  use action GET_2A;
+  use action GET_2B;
+  use action PUSH_GSTR2;
+}
+
+//define behavior for zlep_c_gatr2_i //alias <alias_name>
+//{
+//  use update;
+//  use delete;
+//
+//  use association _PARENT;
+//}

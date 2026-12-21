@@ -1,0 +1,5 @@
+@EndUserText.label: 'GSTR2 Service Defination'
+define service Zlep_sd_GSTR2 {
+  expose zlep_c_gstr2_h;
+  expose zlep_c_gatr2_i;
+}

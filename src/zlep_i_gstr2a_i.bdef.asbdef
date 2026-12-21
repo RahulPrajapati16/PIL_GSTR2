@@ -1,0 +1,27 @@
+managed implementation in class zbp_lep_i_gstr2a_i unique;
+strict ( 2 );
+
+define behavior for zlep_i_gstr2a_i //alias <alias_name>
+persistent table zlep_gstr2a_i
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  //  field ( readonly ) InvNo, InvItemNo;
+  mapping for zlep_gstr2a_i
+    {
+      InvNo     = inv_no;
+      InvItemNo = inv_item_no;
+      Samt      = samt;
+      Camt      = camt;
+      Iamt      = iamt;
+      Csamt     = csamt;
+      Srt       = srt;
+      Crt       = crt;
+      Irt       = irt;
+      Txval     = txval;
+    }
+}

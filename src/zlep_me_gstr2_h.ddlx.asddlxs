@@ -1,0 +1,468 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+                   typeName: 'Invoice Details',
+                   typeNamePlural: 'Invoice Document Count',
+                   title : {
+                             type: #STANDARD,
+                             value: 'AccountingDocument',
+                             label: 'Accounting Document'
+                           }
+                }
+annotate entity zlep_c_gstr2_h with
+{
+  @UI.facet: [
+               {
+                 type: #LINEITEM_REFERENCE,
+                 purpose: #STANDARD,
+                 label: 'Invoice Item Details',
+                 position: 50,
+                 targetElement: '_child'
+               },
+               {
+                 purpose: #STANDARD,
+                 type: #COLLECTION,
+                 label: 'Document Details',
+                 id: 'DocumentDetails',
+                 position: 10
+               },
+               {
+                 purpose: #STANDARD,
+                 type: #FIELDGROUP_REFERENCE,
+                 parentId: 'DocumentDetails',
+                 targetQualifier: 'DOC_DET'
+               },
+               {
+                 purpose: #STANDARD,
+                 type: #COLLECTION,
+                 label: 'Receiver Details',
+                 id: 'ReceiverDetails',
+                 position: 20
+               },
+               {
+                 purpose: #STANDARD,
+                 type: #FIELDGROUP_REFERENCE,
+                 parentId: 'ReceiverDetails',
+                 targetQualifier: 'REC_DET'
+               },
+               {
+                 purpose: #STANDARD,
+                 type: #COLLECTION,
+                 label: 'Supplier Details',
+                 id: 'SupplierDetails',
+                 position: 30
+               },
+               {
+                 purpose: #STANDARD,
+                 type: #FIELDGROUP_REFERENCE,
+                 parentId: 'SupplierDetails',
+                 targetQualifier: 'SUP_DET'
+               }
+             ]
+
+  @UI : {
+          lineItem: [
+                      {
+                        position: 10
+                      },
+                      {
+                        position: 10,
+                        type: #FOR_ACTION,
+                        label: 'Get 2A Data',
+                        dataAction: 'GET_2A'
+                      },
+                      {
+                        position: 20,
+                        type: #FOR_ACTION,
+                        label: 'Get 2B Data',
+                        dataAction: 'GET_2B'
+                      },
+                      {
+                        position: 30,
+                        type: #FOR_ACTION,
+                        label: 'Push Purchase Data',
+                        dataAction: 'PUSH_GSTR2'
+                      }
+                    ],
+          identification: [{ position: 10 }],
+          selectionField: [{ position: 10 }]
+        }
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'I_CompanyCodeStdVH', element: 'CompanyCode' } }]
+  @Consumption.filter.mandatory: true
+  @UI.fieldGroup:[{ position:10, qualifier: 'DOC_DET' }]
+  @EndUserText.label: 'Company Code'
+  CompanyCode;
+
+  @UI : {
+          lineItem: [{ position: 20 }],
+          identification: [{ position: 20 }]
+        }
+  @EndUserText.label: 'Fiscal Year'
+  @UI.fieldGroup:[{ position:20, qualifier: 'DOC_DET' }]
+  FiscalYear;
+
+  @UI : {
+          lineItem: [{ position: 30 }],
+          identification: [{ position: 30 }],
+          selectionField: [{ position: 30 }]
+        }
+  @EndUserText.label: 'Accounting Document'
+  @UI.fieldGroup:[{ position:30, qualifier: 'DOC_DET' }]
+  AccountingDocument;
+
+  @UI : {
+          lineItem: [{ position: 40 }],
+          identification: [{ position: 40 }]
+        }
+  @EndUserText.label: 'Financial Period'
+  @UI.fieldGroup:[{ position:40, qualifier: 'DOC_DET' }]
+  fp;
+
+  @UI : {
+          lineItem: [{ position: 50 }],
+          identification: [{ position: 50 }]
+        }
+  @EndUserText.label: 'Reverse Charge'
+  @UI.fieldGroup:[{ position:50, qualifier: 'DOC_DET' }]
+  rev_chrg;
+
+  @UI : {
+          lineItem: [{ position: 60 }],
+          identification: [{ position: 60 }]
+        }
+  @EndUserText.label: 'invoice Type'
+  @UI.fieldGroup:[{ position:60, qualifier: 'DOC_DET' }]
+  inv_typ;
+
+  @UI : {
+          lineItem: [{ position: 70 }],
+          identification: [{ position: 70 }]
+        }
+  @EndUserText.label: 'Supplier ID'
+  @UI.fieldGroup:[{ position:10, qualifier: 'SUP_DET' }]
+  Supplier_ID;
+
+  @UI : {
+          lineItem: [{ position: 80 }],
+          identification: [{ position: 80 }]
+        }
+  @EndUserText.label: 'Supplier Name'
+  @UI.fieldGroup:[{ position:20, qualifier: 'SUP_DET' }]
+  Supplier_Name;
+
+  @UI : {
+          lineItem: [{ position: 90 }],
+          identification: [{ position: 90 }]
+        }
+  @EndUserText.label: 'Supplier GST'
+  @UI.fieldGroup:[{ position:30, qualifier: 'SUP_DET' }]
+  Supplier_Gstr;
+
+  @UI : {
+          lineItem: [{ position: 100 }],
+          identification: [{ position: 100 }]
+        }
+  @EndUserText.label: 'Supplier Region Code'
+  @UI.fieldGroup:[{ position:40, qualifier: 'SUP_DET' }]
+  Supplier_Region;
+
+  @UI : {
+          lineItem: [{ position: 110 }],
+          identification: [{ position: 110 }]
+        }
+  @EndUserText.label: 'Supplier Region Name'
+  @UI.fieldGroup:[{ position:50, qualifier: 'SUP_DET' }]
+  Supplier_RegionName;
+
+  @UI : {
+          lineItem: [{ position: 120 }],
+          identification: [{ position: 120 }]
+        }
+  @EndUserText.label: 'Supplier Invoice'
+  @UI.fieldGroup:[{ position:60, qualifier: 'SUP_DET' }]
+  supplier_invoice;
+
+  @UI : {
+          lineItem: [{ position: 130 }],
+          identification: [{ position: 130 }],
+          selectionField: [{ position: 20 }]
+        }
+  @EndUserText.label: 'Plant'
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'I_PlantStdVH', element: 'Plant' } }]
+  @Consumption.filter.mandatory: true
+  @UI.fieldGroup:[{ position:10, qualifier: 'REC_DET' }]
+  Receiver_plant;
+
+  //  @UI : {
+  //          lineItem: [{ position: 140 }],
+  //          identification: [{ position: 140 }]
+  //        }
+  //  @EndUserText.label: 'Receiver Business Place'
+  //  @UI.fieldGroup:[{ position:20, qualifier: 'REC_DET' }]
+  //  Receiver_BP;
+
+  @UI : {
+          lineItem: [{ position: 150 }],
+          identification: [{ position: 150 }]
+        }
+  @EndUserText.label: 'Receiver Address ID'
+  @UI.fieldGroup:[{ position:30, qualifier: 'REC_DET' }]
+  Receiver_AddID;
+
+  @UI : {
+          lineItem: [{ position: 160 }],
+          identification: [{ position: 160 }]
+        }
+  @EndUserText.label: 'Receiver GST'
+  @UI.fieldGroup:[{ position:40, qualifier: 'REC_DET' }]
+  Receiver_GSTIN;
+
+  @UI : {
+          lineItem: [{ position: 170 }],
+          identification: [{ position: 170 }]
+        }
+  @EndUserText.label: 'Receiver Name'
+  @UI.fieldGroup:[{ position:50, qualifier: 'REC_DET' }]
+  Receiver_Name;
+
+  @UI : {
+          lineItem: [{ position: 180 }],
+          identification: [{ position: 180 }]
+        }
+  @EndUserText.label: 'Receiver Full Name'
+  @UI.fieldGroup:[{ position:60, qualifier: 'REC_DET' }]
+  Receiver_FullName;
+
+  @UI : {
+          lineItem: [{ position: 190 }],
+          identification: [{ position: 190 }]
+        }
+  @EndUserText.label: 'Receiver City'
+  @UI.fieldGroup:[{ position:70, qualifier: 'REC_DET' }]
+  Receiver_City;
+
+  @UI : {
+          lineItem: [{ position: 200 }],
+          identification: [{ position: 200 }]
+        }
+  @EndUserText.label: 'Reciver Poatal Code'
+  @UI.fieldGroup:[{ position:80, qualifier: 'REC_DET' }]
+  Receiver_PostalCode;
+
+  @UI : {
+          lineItem: [{ position: 210 }],
+          identification: [{ position: 210 }]
+        }
+  @EndUserText.label: 'Receiver Country'
+  @UI.fieldGroup:[{ position:90, qualifier: 'REC_DET' }]
+  Receiver_Country;
+
+  @UI : {
+          lineItem: [{ position: 220 }],
+          identification: [{ position: 220 }]
+        }
+  @EndUserText.label: 'Receiver Region'
+  @UI.fieldGroup:[{ position:100, qualifier: 'REC_DET' }]
+  Receiver_Region;
+
+  @UI : {
+          lineItem: [{ position: 230 }],
+          identification: [{ position: 230 }]
+        }
+  @EndUserText.label: 'Receiver Street Name'
+  @UI.fieldGroup:[{ position:110, qualifier: 'REC_DET' }]
+  Receiver_StreetName;
+
+  @UI : {
+          lineItem: [{ position: 240 }],
+          identification: [{ position: 240 }]
+        }
+  @EndUserText.label: 'Supply Type'
+  @UI.fieldGroup:[{ position:70, qualifier: 'DOC_DET' }]
+  sply_ty;
+
+  //  @UI : {
+  //          lineItem: [{ position: 250 }],
+  //          identification: [{ position: 250 }]
+  //        }
+  //  @EndUserText.label: 'Fiscal Period'
+  //  @UI.fieldGroup:[{ position:80, qualifier: 'DOC_DET' }]
+  //  FiscalYear;
+
+  @UI : {
+          lineItem: [{ position: 260 }],
+          identification: [{ position: 260 }]
+        }
+  @EndUserText.label: 'Accounting Document Type'
+  @UI.fieldGroup:[{ position:90, qualifier: 'DOC_DET' }]
+  AccountingDocumentType;
+
+  @UI : {
+          lineItem: [{ position: 270 }],
+          identification: [{ position: 270 }],
+          selectionField: [{ position: 40 }]
+        }
+  @EndUserText.label: 'Posting Date'
+  @UI.fieldGroup:[{ position:100, qualifier: 'DOC_DET' }]
+  PostingDate;
+
+  @UI : {
+          lineItem: [{ position: 280 }],
+          identification: [{ position: 280 }],
+          selectionField: [{ position: 50 }]
+        }
+  @EndUserText.label: 'Document Date'
+  @UI.fieldGroup:[{ position:110, qualifier: 'DOC_DET' }]
+  DocumentDate;
+
+  @UI : {
+          lineItem: [{ position: 290 }],
+          identification: [{ position: 290 }]
+        }
+  @EndUserText.label: 'Tax Determination Date'
+  @UI.fieldGroup:[{ position:120, qualifier: 'DOC_DET' }]
+  TaxDeterminationDate;
+
+  //  @UI : {
+  //          lineItem: [{ position: 300 }],
+  //          identification: [{ position: 300 }]
+  //        }
+  //  @EndUserText.label: 'Tax Code'
+  //  TaxCode;
+
+  @UI : {
+          lineItem: [{ position: 310 }],
+          identification: [{ position: 310 }]
+        }
+  @EndUserText.label: 'Reference3IDByBusinessPartner'
+  @UI.fieldGroup:[{ position:130, qualifier: 'DOC_DET' }]
+  Reference3IDByBusinessPartner;
+
+  @UI : {
+          lineItem: [{ position: 320 }],
+          identification: [{ position: 320 }]
+        }
+  @EndUserText.label: 'CGST Amount'
+  @UI.fieldGroup:[{ position:140, qualifier: 'DOC_DET' }]
+  CGSTAmount;
+
+  @UI : {
+          lineItem: [{ position: 330 }],
+          identification: [{ position: 330 }]
+        }
+  @EndUserText.label: 'SGST Amount'
+  @UI.fieldGroup:[{ position:150, qualifier: 'DOC_DET' }]
+  SGSTAmount;
+
+  @UI : {
+          lineItem: [{ position: 340 }],
+          identification: [{ position: 340 }]
+        }
+  @EndUserText.label: 'IGST Amount'
+  @UI.fieldGroup:[{ position:160, qualifier: 'DOC_DET' }]
+  IGSTAmount;
+
+  @UI : {
+          lineItem: [{ position: 350 }],
+          identification: [{ position: 350 }]
+        }
+  @EndUserText.label: 'CGST Rate'
+  @UI.fieldGroup:[{ position:170, qualifier: 'DOC_DET' }]
+  CGST_Rate;
+
+  @UI : {
+          lineItem: [{ position: 360 }],
+          identification: [{ position: 360 }]
+        }
+  @EndUserText.label: 'SGST Rate'
+  @UI.fieldGroup:[{ position:180, qualifier: 'DOC_DET' }]
+  SGST_Rate;
+
+  @UI : {
+          lineItem: [{ position: 370 }],
+          identification: [{ position: 370 }]
+        }
+  @EndUserText.label: 'IGST Rate'
+  @UI.fieldGroup:[{ position:190, qualifier: 'DOC_DET' }]
+  IGST_Rate;
+
+  @UI : {
+          lineItem: [{ position: 380 }],
+          identification: [{ position: 380 }]
+        }
+  @EndUserText.label: 'Taxable Amount'
+  @UI.fieldGroup:[{ position:200, qualifier: 'DOC_DET' }]
+  TaxableAmount;
+
+  @UI : {
+          lineItem: [{ position: 390 }],
+          identification: [{ position: 390 }]
+        }
+  @EndUserText.label: 'Total Amount'
+  @UI.fieldGroup:[{ position:210, qualifier: 'DOC_DET' }]
+  TotalAmount;
+
+  @UI : {
+          lineItem: [{ position: 400 }],
+          identification: [{ position: 400 }]
+        }
+  @EndUserText.label: 'IMS Status'
+  @UI.fieldGroup:[{ position:220, qualifier: 'DOC_DET' }]
+  IMS_Status;
+
+  @UI : {
+          lineItem: [{ position: 410 }],
+          identification: [{ position: 410 }]
+        }
+  @EndUserText.label: 'IMS Remark'
+  @UI.fieldGroup:[{ position:230, qualifier: 'DOC_DET' }]
+  IMS_Remark;
+
+  @UI : {
+          lineItem: [{ position: 420 }],
+          identification: [{ position: 420 }]
+        }
+  @EndUserText.label: 'GSTR2A Status'
+  @UI.fieldGroup:[{ position:240, qualifier: 'DOC_DET' }]
+  GstrA_Status;
+
+  @UI : {
+          lineItem: [{ position: 430 }],
+          identification: [{ position: 430 }]
+        }
+  @EndUserText.label: 'GSTR2A Remark'
+  @UI.fieldGroup:[{ position:250, qualifier: 'DOC_DET' }]
+  GstrA_Remark;
+
+  @UI : {
+          lineItem: [{ position: 440 }],
+          identification: [{ position: 440 }]
+        }
+  @EndUserText.label: 'GSTR2B Status'
+  @UI.fieldGroup:[{ position:260, qualifier: 'DOC_DET' }]
+  GstrB_Status;
+
+  @UI : {
+          lineItem: [{ position: 450 }],
+          identification: [{ position: 450 }]
+        }
+  @EndUserText.label: 'GSTR2B Remark'
+  @UI.fieldGroup:[{ position:270, qualifier: 'DOC_DET' }]
+  GstrB_Remark;
+
+
+  @UI : {
+          lineItem: [{ position: 460 }],
+          identification: [{ position: 460 }]
+        }
+  @EndUserText.label: 'Purchase Status'
+  @UI.fieldGroup:[{ position:280, qualifier: 'DOC_DET' }]
+  Gstr2Status;
+
+  @UI : {
+          lineItem: [{ position: 470 }],
+          identification: [{ position: 470 }]
+        }
+  @EndUserText.label: 'Purchase Remark'
+  @UI.fieldGroup:[{ position:290, qualifier: 'DOC_DET' }]
+  gst2error;
+}

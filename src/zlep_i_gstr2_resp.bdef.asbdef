@@ -1,0 +1,26 @@
+managed implementation in class zbp_lep_i_gstr2_resp unique;
+strict ( 2 );
+
+define behavior for ZLEP_I_GSTR2_RESP //alias <alias_name>
+persistent table zlep_gstr2_resp
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  //  field ( readonly ) Companycode, Fiscalyear, Accountingdocument;
+
+  mapping for zlep_gstr2_resp
+    {
+      Companycode        = companycode;
+      Fiscalyear         = fiscalyear;
+      Accountingdocument = accountingdocument;
+      Gstr2Status        = gstr2_status;
+      Filetxnid          = filetxnid;
+      Statuscode         = statuscode;
+      Errormessage       = errormessage;
+    }
+
+}

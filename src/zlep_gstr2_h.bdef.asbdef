@@ -1,0 +1,30 @@
+managed implementation in class zbp_lep_gstr2_h unique;
+strict ( 2 );
+
+define behavior for zlep_gstr2_h //alias <alias_name>
+persistent table zlep_tbl_gstr2_h
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) CompanyCode, FiscalYear, AccountingDocument;
+  //  association _child { create; }
+  action ( features : instance ) GET_2A;
+  action ( features : instance ) GET_2B;
+  action ( features : instance ) PUSH_GSTR2;
+}
+
+//define behavior for zlep_gstr2_i //alias <alias_name>
+//persistent table zlep_tbl_gstr2_i
+//lock dependent by _PARENT
+//authorization dependent by _PARENT
+////etag master <field_name>
+//{
+//  update;
+//  delete;
+//  field ( readonly ) CompanyCode, FiscalYear, AccountingDocument, AccountingDocumentItem;
+//  association _PARENT;
+//}
